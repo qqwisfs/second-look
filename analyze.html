@@ -1,2 +1,73 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analyze — SECOND LOOK</title><link rel="stylesheet" href="styles.css"></head><body><header class="header"><div class="wrap head"><a class="logo" href="index.html">SECOND LOOK<i>.</i></a><nav><a href="index.html" data-t="home">Главная</a><a href="analyze.html" data-t="analyze">Анализ</a><a href="about.html" data-t="about">О проекте</a><a href="contact.html" data-t="contact">Контакты</a></nav><div class="lang"><button data-l="ru" class="active">RU</button> / <button data-l="en">EN</button></div></div></header>
-<main><section class="pagehero"><div class="wrap"><div class="eyebrow">SECOND LOOK / PRODUCT CHECK</div><h1 data-t="analyzeTitle">Take a <em>second look.</em></h1><p data-t="analyzeDesc">Добавьте ссылку на товар или выберите изображение. Это концепция будущего интерфейса — реальный анализ пока не подключён.</p></div></section><section class="wrap columns"><div><form class="panel analyze-form"><div class="eyebrow">01 / INPUT</div><label data-t="url">ССЫЛКА НА ТОВАР</label><input class="field" name="product_url" type="url" placeholder="https://shop.com/product-name" maxlength="2048" required><label data-t="category">КАТЕГОРИЯ</label><select class="field" name="category" required><option value="" data-t="choose">Выберите категорию</option><option value="laptop" data-t="laptop">Ноутбук / компьютер</option><option value="smartphone" data-t="phone">Смартфон</option><option value="other" data-t="other">Другое</option></select><label data-t="notesLabel">КОММЕНТАРИЙ (НЕОБЯЗАТЕЛЬНО)</label><textarea class="field" name="user_notes" maxlength="3000" placeholder="Для каких задач выбираете товар?"></textarea><div class="upload"><span data-t="upload">Изображения пока не сохраняются — можно добавить позже.</span><br><input type="file" accept="image/*" disabled></div><button class="btn" style="width:100%;margin-top:24px" type="submit" data-t="submit">АНАЛИЗИРОВАТЬ ТОВАР ↗</button><p class="note" data-t="demo">Заявка будет сохранена. Автоматический AI-анализ пока не подключён.</p><p class="note alert" role="status" aria-live="polite" style="display:none;color:#B7FF5A"></p></form><div class="eyebrow" style="margin-top:30px" data-t="what">Что будет оцениваться</div><div class="check"><span data-t="w1">Характеристики и соответствие задачам</span><span>01</span></div><div class="check"><span data-t="w2">Цена и доступные альтернативы</span><span>02</span></div><div class="check"><span data-t="w3">Продавец и условия покупки</span><span>03</span></div><div class="check"><span data-t="w4">Риски и стоимость владения</span><span>04</span></div></div><aside><div class="eyebrow">02 / PREVIEW</div><h2 data-t="preview">Так может выглядеть результат</h2><p class="copy" data-t="previewd">Демонстрационный макет будущего отчёта. Показатели условные и не относятся к реальному товару.</p><div class="sample"><div class="mono" data-t="sample">ПРИМЕР ДЕМО-ОТЧЁТА</div><h3>Device / model</h3><div class="mono" data-t="overall">Общая оценка</div><div class="score">8.4 / 10</div><div class="bar"><i style="width:88%"></i></div><div class="bar"><i style="width:79%"></i></div><div class="bar"><i style="width:82%"></i></div><div class="mono">ILLUSTRATIVE UI</div></div></aside></section></main><footer class="footer wrap"><b style="color:white;font:700 14px 'DM Sans'">SECOND LOOK<span style="color:#B7FF5A">.</span></b><span data-t="footer">НЕЗАВИСИМЫЙ ВЗГЛЯД. ВЗВЕШЕННЫЙ ВЫБОР.</span><span>© 2026 SECOND LOOK</span></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Analyze — SECOND LOOK</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header"><div class="wrap head">
+  <a class="logo" href="index.html">SECOND LOOK<i>.</i></a>
+  <nav>
+    <a href="index.html" data-t="home">Главная</a>
+    <a href="analyze.html" data-t="analyze">Анализ</a>
+    <a href="about.html" data-t="about">О проекте</a>
+    <a href="contact.html" data-t="contact">Контакты</a>
+  </nav>
+  <div class="lang"><button data-l="ru" class="active">RU</button> / <button data-l="en">EN</button></div>
+</div></header>
+<main>
+  <section class="pagehero"><div class="wrap">
+    <div class="eyebrow">SECOND LOOK / PRODUCT CHECK</div>
+    <h1 data-t="analyzeTitle">Take a <em>second look.</em></h1>
+    <p data-t="analyzeDesc">Добавьте ссылку и характеристики товара в комментарий. AI оценит предоставленную информацию.</p>
+  </div></section>
+  <section class="wrap columns">
+    <div>
+      <form class="panel analyze-form">
+        <div class="eyebrow">01 / INPUT</div>
+        <label data-t="url">ССЫЛКА НА ТОВАР</label>
+        <input class="field" name="product_url" type="url" placeholder="https://shop.com/product-name" maxlength="2048" required>
+        <label data-t="category">КАТЕГОРИЯ</label>
+        <select class="field" name="category" required>
+          <option value="" data-t="choose">Выберите категорию</option>
+          <option value="laptop" data-t="laptop">Ноутбук / компьютер</option>
+          <option value="smartphone" data-t="phone">Смартфон</option>
+          <option value="other" data-t="other">Другое</option>
+        </select>
+        <label data-t="notesLabel">ХАРАКТЕРИСТИКИ И ВАШИ ЗАДАЧИ</label>
+        <textarea class="field" name="user_notes" maxlength="9000" minlength="10" required placeholder="Например: Lenovo ThinkPad T14 Gen 3, Intel Core i5-1245U, 16 GB RAM, 512 GB SSD, б/у, цена 450 EUR. Нужен для работы и учёбы."></textarea>
+        <div class="upload"><span data-t="upload">Укажите характеристики, цену, состояние и ваши задачи. AI автоматически не открывает ссылку.</span></div>
+        <button class="btn" style="width:100%;margin-top:24px" type="submit" data-t="submit">АНАЛИЗИРОВАТЬ ТОВАР ↗</button>
+        <p class="note" data-t="demo">AI анализирует только предоставленный текст.</p>
+        <p class="note alert" role="status" aria-live="polite" style="display:none;color:#B7FF5A"></p>
+      </form>
+      <div class="eyebrow" style="margin-top:30px" data-t="what">Что будет оцениваться</div>
+      <div class="check"><span data-t="w1">Характеристики и соответствие задачам</span><span>01</span></div>
+      <div class="check"><span data-t="w2">Цена и доступные альтернативы</span><span>02</span></div>
+      <div class="check"><span data-t="w3">Продавец и условия покупки</span><span>03</span></div>
+      <div class="check"><span data-t="w4">Риски и стоимость владения</span><span>04</span></div>
+    </div>
+    <aside class="analysis-aside">
+      <div class="eyebrow">02 / AI REPORT</div>
+      <h2 data-t="preview">Результат анализа</h2>
+      <p class="copy" id="analysis-pending">После отправки формы здесь появится отчёт SECOND LOOK.</p>
+      <div id="analysis-result" class="analysis-result" aria-live="polite" style="display:none"></div>
+      <div class="sample" id="analysis-placeholder">
+        <div class="mono">SECOND LOOK / AI</div>
+        <h3 data-t="overall">Общая оценка</h3>
+        <p class="copy">AI проверит предоставленные характеристики, обозначит риски и перечислит, что стоит уточнить у продавца.</p>
+      </div>
+      <p class="note">AI-вывод носит информационный характер. Проверяйте характеристики, цену и продавца самостоятельно перед покупкой.</p>
+    </aside>
+  </section>
+</main>
+<footer class="footer wrap">
+  <b style="color:white;font:700 14px 'DM Sans'">SECOND LOOK<span style="color:#B7FF5A">.</span></b>
+  <span data-t="footer">НЕЗАВИСИМЫЙ ВЗГЛЯД. ВЗВЕШЕННЫЙ ВЫБОР.</span>
+  <span>© 2026 SECOND LOOK</span>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body></html>
